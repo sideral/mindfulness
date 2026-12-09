@@ -58,8 +58,10 @@ let lock = null;
 async function wake() {
   try {
     if ('wakeLock' in navigator && !lock) {
-      lock = await navigator.wakeLock.request('screen');
-      lock.addEventListener('release', () => lock = null);
+      const l = await navigator.wakeLock.request('screen');
+      l.addEventListener('release', () => { if (lock === l) lock = null; });
+      // the session may have ended while the request was pending
+      if (S.phase === 'menu') l.release(); else lock = l;
     }
   } catch (e) { /* refused: the audio track still carries the bell */ }
 }
