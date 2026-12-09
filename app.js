@@ -24,7 +24,7 @@ const SR = 8000;
 let bellCache = null;
 function bell() {
   if (bellCache) return bellCache;
-  const n = SR * 24, out = new Float32Array(n), f0 = 196;
+  const n = SR * 24, out = new Float32Array(n), f0 = 165; // ~E3
   // [ratio, amplitude, decay seconds, beat Hz]
   const P = [[1, 1, 16, .6], [2.71, .5, 10, .9], [5.15, .28, 6, 1.3], [8.3, .15, 4, 1.7], [12.1, .07, 2.5, 2.1], [16.5, .04, .3, 0]];
   for (const [r, a, tau, beat] of P) {
@@ -35,7 +35,7 @@ function bell() {
     }
   }
   let pk = 0; for (const v of out) pk = Math.max(pk, Math.abs(v));
-  for (let i = 0; i < n; i++) out[i] *= .7 / pk;
+  for (let i = 0; i < n; i++) out[i] *= .62 / pk; // peak level (was .7; about 1 dB quieter)
   for (let i = n - SR; i < n; i++) out[i] *= (n - i) / SR; // fade the last second
   return bellCache = out;
 }
