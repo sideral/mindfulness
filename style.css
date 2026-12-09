@@ -7,7 +7,7 @@ body{background:var(--bg);color:var(--ink);font-family:Jost,system-ui,sans-serif
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(86vw,420px,50vh)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(86vw,420px,56vh)}
 .grid button{aspect-ratio:1;background:var(--tile);font-size:clamp(44px,min(14vw,9vh),76px);transition:background .2s;
   /* true squircle (superellipse); --sq is set by app.js */
   -webkit-mask:var(--sq) center/100% 100% no-repeat;mask:var(--sq) center/100% 100% no-repeat}
@@ -16,8 +16,3 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* session progress: a faint line that slowly fills */
 .line{width:min(60vw,320px);height:2px;border-radius:1px;background:#1b1815;overflow:hidden}
 .line div{height:100%;background:#4a4036;transform-origin:left;transition:transform .3s linear}
-.menu{display:flex;flex-direction:column;align-items:center;gap:clamp(20px,4vh,36px)}
-/* TEMPORARY: small 1-minute button under the grid, for testing */
-.temp{width:52px;height:52px;font-size:24px;color:var(--dim);background:var(--tile);transition:color .2s;
-  -webkit-mask:var(--sq) center/100% 100% no-repeat;mask:var(--sq) center/100% 100% no-repeat}
-.temp:active,.temp:focus-visible{color:var(--ink);outline:0}

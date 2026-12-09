@@ -103,8 +103,7 @@ document.addEventListener('visibilitychange', () => {
 /* ---------- render ---------- */
 function render() {
   let html = '';
-  if (S.phase === 'menu') html = `<div class="menu"><div class="grid">${MINS.map(m => `<button data-m="${m}" aria-label="${m} minutes">${m}</button>`).join('')}</div>
-    <button class="temp" data-m="1" aria-label="1 minute">1</button></div>`; // TEMPORARY: 1-minute button for testing on the phone
+  if (S.phase === 'menu') html = `<div class="grid">${MINS.map(m => `<button data-m="${m}" aria-label="${m} minutes">${m}</button>`).join('')}</div>`;
   else if (S.phase === 'count') html = `<div class="count">${Math.ceil(COUNT - (Date.now() - S.t0) / 1000)}</div>`;
   else if (S.phase === 'run') {
     // thin line that fills from left to right over the session
